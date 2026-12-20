@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerna – Motivational Quotes in Hindi & English</title>
+<meta name="description" content="Roz ke motivational quotes Hindi aur English me. Share karo, copy karo, image download karo.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --card:#ffffff14; --text:#f8fafc; --muted:#94a3b8; --accent:#f59e0b;
+  --g1:#6366f1; --g2:#ec4899;
+}
+body.light{ --bg:#f1f5f9; --card:#ffffffcc; --text:#0f172a; --muted:#475569; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins','Noto Sans Devanagari',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.3s}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:900px;margin:auto}
+.logo{font-weight:700;font-size:1.4rem;background:linear-gradient(90deg,var(--accent),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon-btn{background:var(--card);border:1px solid #ffffff22;color:var(--text);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.1rem}
+main{max-width:900px;margin:auto;padding:0 16px 60px}
+.hero{text-align:center;margin:10px 0 20px}
+.hero h1{font-size:1.5rem}
+.hero p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:8px 16px;border-radius:99px;border:1px solid #ffffff22;background:var(--card);color:var(--text);cursor:pointer;font-family:inherit;font-size:.85rem}
+.tab.active{background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent;color:#fff}
+.quote-card{position:relative;border-radius:24px;padding:40px 26px 30px;text-align:center;color:#fff;min-height:280px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 20px 50px #0005;transition:background .5s}
+.quote-card::before{content:"“";position:absolute;top:6px;left:20px;font-size:5rem;opacity:.25;font-family:'Playfair Display',serif}
+#qtext{font-family:'Playfair Display','Noto Sans Devanagari',serif;font-style:italic;font-size:1.45rem;line-height:1.6}
+#qauthor{margin-top:18px;font-size:.95rem;opacity:.9}
+.fade{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{padding:11px 18px;border:none;border-radius:12px;font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;color:#fff;background:var(--card);border:1px solid #ffffff22;color:var(--text)}
+.btn.primary{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;border:none;font-size:1rem;padding:13px 26px}
+.btn.wa{background:#25D366;color:#fff;border:none}
+.btn:active{transform:scale(.96)}
+h2{margin:36px 0 12px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mini{background:var(--card);border:1px solid #ffffff1a;border-radius:16px;padding:16px;font-size:.9rem;line-height:1.5}
+.mini small{display:block;color:var(--muted);margin-top:8px}
+.mini button{background:none;border:none;color:var(--accent);cursor:pointer;margin-top:8px;font-size:.8rem;font-family:inherit}
+.empty{color:var(--muted);font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 20px;border-radius:99px;font-size:.85rem;transition:.3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✨ Prerna</div>
+  <button class="icon-btn" id="theme" title="Theme">🌙</button>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Aaj ka Motivation 💪</h1>
+    <p id="today"></p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="quote-card fade" id="card">
+    <div id="qtext">Loading...</div>
+    <div id="qauthor"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="newBtn">🔄 Naya Quote</button>
+    <button class="btn" id="favBtn">🤍 Save</button>
+    <button class="btn" id="copyBtn">📋 Copy</button>
+    <button class="btn wa" id="waBtn">WhatsApp</button>
+    <button class="btn" id="shareBtn">📤 Share</button>
+    <button class="btn" id="imgBtn">🖼️ Image</button>
+  </div>
+
+  <h2>❤️ Mere Saved Quotes</h2>
+  <div class="grid" id="favs"></div>
+</main>
+
+<footer>Made with ❤️ • Roz ek naya quote, roz ek nayi shuruaat</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== QUOTES: yaha aur quotes add kar sakte ho =====
+// c = category: Success, Life, Hindi, Study, Love
+const QUOTES = [
+ {t:"Uth jaago aur tab tak mat ruko jab tak lakshya prapt na ho jaye.",a:"Swami Vivekananda",c:"Hindi"},
+ {t:"Sapne wo nahi jo hum sote waqt dekhte hain, sapne wo hain jo hume sone nahi dete.",a:"Dr. APJ Abdul Kalam",c:"Hindi"},
+ {t:"Koshish karne walon ki kabhi haar nahi hoti.",a:"Harivansh Rai Bachchan",c:"Hindi"},
+ {t:"Jab tak tum khud par vishwas nahi karoge, bhagwan par bhi vishwas nahi kar sakte.",a:"Swami Vivekananda",c:"Hindi"},
+ {t:"Mushkilein insaan ko todti nahi, balki use tarashti hain.",a:"Anonymous",c:"Hindi"},
+ {t:"Waqt ki kadar karo, kyunki ye ek baar gaya to wapas nahi aata.",a:"Anonymous",c:"Hindi"},
+ {t:"Haar tab hoti hai jab tum maan lete ho, warna wo sirf ek anubhav hai.",a:"Anonymous",c:"Hindi"},
+ {t:"Chhoti chhoti koshishein hi ek din bade sapne poore karti hain.",a:"Anonymous",c:"Hindi"},
+ {t:"The only way to do great work is to love what you do.",a:"Steve Jobs",c:"Success"},
+ {t:"Success is not final, failure is not fatal: it is the courage to continue that counts.",a:"Winston Churchill",c:"Success"},
+ {t:"It always seems impossible until it's done.",a:"Nelson Mandela",c:"Success"},
+ {t:"Don't watch the clock; do what it does. Keep going.",a:"Sam Levenson",c:"Success"},
+ {t:"The harder I work, the luckier I get.",a:"Samuel Goldwyn",c:"Success"},
+ {t:"Whether you think you can, or you think you can't, you're right.",a:"Henry Ford",c:"Success"},
+ {t:"Your limitation—it's only your imagination.",a:"Anonymous",c:"Success"},
+ {t:"Dream big. Start small. But most of all, start.",a:"Simon Sinek",c:"Success"},
+ {t:"Be the change that you wish to see in the world.",a:"Mahatma Gandhi",c:"Life"},
+ {t:"Life is what happens when you're busy making other plans.",a:"John Lennon",c:"Life"},
+ {t:"In the middle of difficulty lies opportunity.",a:"Albert Einstein",c:"Life"},
+ {t:"The journey of a thousand miles begins with a single step.",a:"Lao Tzu",c:"Life"},
+ {t:"You only live once, but if you do it right, once is enough.",a:"Mae West",c:"Life"},
+ {t:"Happiness depends upon ourselves.",a:"Aristotle",c:"Life"},
+ {t:"Fall seven times, stand up eight.",a:"Japanese Proverb",c:"Life"},
+ {t:"This too shall pass.",a:"Persian Proverb",c:"Life"},
+ {t:"Education is the most powerful weapon which you can use to change the world.",a:"Nelson Mandela",c:"Study"},
+ {t:"The beautiful thing about learning is that no one can take it away from you.",a:"B.B. King",c:"Study"},
+ {t:"Padhai ka dard kuch der ka hota hai, par uska fal zindagi bhar ka.",a:"Anonymous",c:"Study"},
+ {t:"Aaj ki mehnat, kal ki safalta ki neev hai.",a:"Anonymous",c:"Study"},
+ {t:"An investment in knowledge pays the best interest.",a:"Benjamin Franklin",c:"Study"},
+ {t:"Discipline is the bridge between goals and accomplishment.",a:"Jim Rohn",c:"Study"},
+ {t:"The greatest glory in living lies not in never falling, but in rising every time we fall.",a:"Nelson Mandela",c:"Love"},
+ {t:"Where there is love there is life.",a:"Mahatma Gandhi",c:"Love"},
+ {t:"Be yourself; everyone else is already taken.",a:"Oscar Wilde",c:"Love"},
+ {t:"Pyaar baantne se badhta hai, rakhne se nahi.",a:"Anonymous",c:"Love"},
+ {t:"Kindness is a language which the deaf can hear and the blind can see.",a:"Mark Twain",c:"Love"}
+];
+
+const GRADS = [
+ ["#6366f1","#ec4899"],["#0ea5e9","#6366f1"],["#f97316","#ef4444"],
+ ["#10b981","#0ea5e9"],["#8b5cf6","#d946ef"],["#f59e0b","#ef4444"],["#14b8a6","#3b82f6"]
+];
+
+const $ = id => document.getElementById(id);
+let cat = "All", current = null, grad = GRADS[0];
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem("favs") || "[]"); } catch(e){}
+
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+function saveFavs(){ try{ localStorage.setItem("favs", JSON.stringify(favs)); }catch(e){} }
+
+// Tabs
+const cats = ["All","Hindi","Success","Life","Study","Love"];
+cats.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="tab"+(c===cat?" active":""); b.textContent=c;
+  b.onclick=()=>{ cat=c; document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active")); b.classList.add("active"); newQuote(); };
+  $("tabs").appendChild(b);
+});
+
+function show(q){
+  current=q;
+  grad = GRADS[Math.floor(Math.random()*GRADS.length)];
+  const card=$("card");
+  card.style.background=`linear-gradient(135deg, ${grad[0]}, ${grad[1]})`;
+  $("qtext").textContent=q.t;
+  $("qauthor").textContent="— "+q.a;
+  card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
+  $("favBtn").textContent = isFav(q) ? "💖 Saved" : "🤍 Save";
+}
+function isFav(q){ return favs.some(f=>f.t===q.t); }
+function newQuote(){
+  const pool = cat==="All" ? QUOTES : QUOTES.filter(q=>q.c===cat);
+  let q; do { q = pool[Math.floor(Math.random()*pool.length)]; } while(pool.length>1 && current && q.t===current.t);
+  show(q);
+}
+function fullText(){ return `"${current.t}"\n— ${current.a}\n\n${location.href}`; }
+
+$("newBtn").onclick=newQuote;
+$("favBtn").onclick=()=>{
+  if(isFav(current)) favs=favs.filter(f=>f.t!==current.t); else favs.push(current);
+  saveFavs(); renderFavs(); show(current); 
+};
+$("copyBtn").onclick=async()=>{
+  try{ await navigator.clipboard.writeText(fullText()); toast("Copy ho gaya ✅"); }catch(e){ toast("Copy nahi hua"); }
+};
+$("waBtn").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(fullText()),"_blank");
+$("shareBtn").onclick=async()=>{
+  if(navigator.share){ try{ await navigator.share({title:"Motivational Quote",text:fullText()}); }catch(e){} }
+  else { await navigator.clipboard.writeText(fullText()); toast("Link copy ho gaya"); }
+};
+
+// Download quote as image
+$("imgBtn").onclick=async()=>{
+  try{ await document.fonts.load("italic 500 48px 'Playfair Display'"); await document.fonts.load("48px 'Noto Sans Devanagari'"); }catch(e){}
+  const W=1080,H=1080,c=document.createElement("canvas"); c.width=W;c.height=H;
+  const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,grad[0]); g.addColorStop(1,grad[1]);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(255,255,255,.2)"; x.font="300px serif"; x.fillText("“",60,300);
+  x.fillStyle="#fff"; x.textAlign="center"; x.font="italic 500 58px 'Playfair Display','Noto Sans Devanagari',serif";
+  const words=current.t.split(" "); let line="", lines=[];
+  words.forEach(w=>{ const test=line+w+" "; if(x.measureText(test).width>900 && line){lines.push(line);line=w+" ";} else line=test; });
+  lines.push(line);
+  const lh=82, start=H/2-(lines.length*lh)/2;
+  lines.forEach((l,i)=>x.fillText(l.trim(),W/2,start+i*lh));
+  x.font="600 40px Poppins,sans-serif"; x.fillText("— "+current.a,W/2,start+lines.length*lh+50);
+  x.font="28px Poppins,sans-serif"; x.fillStyle="rgba(255,255,255,.7)"; x.fillText("✨ Prerna",W/2,H-50);
+  const a=document.createElement("a"); a.download="quote.png"; a.href=c.toDataURL("image/png"); a.click();
+  toast("Image download ho rahi hai 🖼️");
+};
+
+function renderFavs(){
+  const box=$("favs"); box.innerHTML="";
+  if(!favs.length){ box.innerHTML='<p class="empty">Abhi koi saved quote nahi. Jo pasand aaye usse 🤍 Save karo.</p>'; return; }
+  favs.forEach(q=>{
+    const d=document.createElement("div"); d.className="mini";
+    d.innerHTML=`${q.t}<small>— ${q.a}</small>`;
+    const b=document.createElement("button"); b.textContent="Hatao ✕";
+    b.onclick=()=>{ favs=favs.filter(f=>f.t!==q.t); saveFavs(); renderFavs(); if(current) show(current); };
+    d.appendChild(b); box.appendChild(d);
+  });
+}
+
+// Theme
+$("theme").onclick=()=>{
+  document.body.classList.toggle("light");
+  const l=document.body.classList.contains("light");
+  $("theme").textContent=l?"☀️":"🌙";
+  try{ localStorage.setItem("theme",l?"light":"dark"); }catch(e){}
+};
+try{ if(localStorage.getItem("theme")==="light"){ document.body.classList.add("light"); $("theme").textContent="☀️"; } }catch(e){}
+
+// Today's date + quote of the day
+$("today").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const dayIndex=Math.floor(Date.now()/86400000)%QUOTES.length;
+show(QUOTES[dayIndex]);
+renderFavs();
+</script>
+</body>
+</html>
