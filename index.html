@@ -87,6 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 16px}
     <button class="btn wa" id="waBtn">WhatsApp</button>
     <button class="btn" id="shareBtn">📤 Share</button>
     <button class="btn" id="imgBtn">🖼️ Image</button>
+    <button class="btn" id="pinBtn">📌 Pinterest Image</button>
   </div>
 
   <h2>❤️ Mere Saved Quotes</h2>
@@ -354,25 +355,28 @@ $("shareBtn").onclick=async()=>{
   else { await navigator.clipboard.writeText(fullText()); toast("Link copy ho gaya"); }
 };
 
-// Download quote as image
-$("imgBtn").onclick=async()=>{
+// Download quote as image (square for Instagram/WhatsApp, tall for Pinterest)
+async function makeImage(W,H,fname){
   try{ await document.fonts.load("italic 500 48px 'Playfair Display'"); await document.fonts.load("48px 'Noto Sans Devanagari'"); }catch(e){}
-  const W=1080,H=1080,c=document.createElement("canvas"); c.width=W;c.height=H;
+  const c=document.createElement("canvas"); c.width=W;c.height=H;
   const x=c.getContext("2d");
   const g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,grad[0]); g.addColorStop(1,grad[1]);
   x.fillStyle=g; x.fillRect(0,0,W,H);
-  x.fillStyle="rgba(255,255,255,.2)"; x.font="300px serif"; x.fillText("“",60,300);
-  x.fillStyle="#fff"; x.textAlign="center"; x.font="italic 500 58px 'Playfair Display','Noto Sans Devanagari',serif";
+  x.fillStyle="rgba(255,255,255,.2)"; x.font="300px serif"; x.fillText("\u201c",60,300);
+  x.fillStyle="#fff"; x.textAlign="center";
+  const fs = H>W ? 72 : 58, lh = H>W ? 100 : 82, maxW = W-180;
+  x.font="italic 500 "+fs+"px 'Playfair Display','Noto Sans Devanagari',serif";
   const words=current.t.split(" "); let line="", lines=[];
-  words.forEach(w=>{ const test=line+w+" "; if(x.measureText(test).width>900 && line){lines.push(line);line=w+" ";} else line=test; });
+  words.forEach(w=>{ const test=line+w+" "; if(x.measureText(test).width>maxW && line){lines.push(line);line=w+" ";} else line=test; });
   lines.push(line);
-  const lh=82, start=H/2-(lines.length*lh)/2;
+  const start=H/2-(lines.length*lh)/2;
   lines.forEach((l,i)=>x.fillText(l.trim(),W/2,start+i*lh));
-  x.font="600 40px Poppins,sans-serif"; x.fillText("— "+current.a,W/2,start+lines.length*lh+50);
-  x.font="28px Poppins,sans-serif"; x.fillStyle="rgba(255,255,255,.7)"; x.fillText("✨ Prerna",W/2,H-50);
-  const a=document.createElement("a"); a.download="quote.png"; a.href=c.toDataURL("image/png"); a.click();
-  toast("Image download ho rahi hai 🖼️");
-};
+  x.font="600 "+(H>W?46:40)+"px Poppins,sans-serif"; x.fillText("\u2014 "+current.a,W/2,start+lines.length*lh+60);
+  x.font=(H>W?34:28)+"px Poppins,sans-serif"; x.fillStyle="rgba(255,255,255,.75)"; x.fillText("\u2728 Prerna",W/2,H-60);
+  const a=document.createElement("a"); a.download=fname; a.href=c.toDataURL("image/png"); a.click();
+}
+$("imgBtn").onclick=async()=>{ await makeImage(1080,1080,"quote.png"); toast("Image download ho rahi hai \ud83d\uddbc\ufe0f"); };
+$("pinBtn").onclick=async()=>{ await makeImage(1000,1500,"quote-pinterest.png"); toast("Pinterest image download ho rahi hai \ud83d\udccc"); };
 
 function renderFavs(){
   const box=$("favs"); box.innerHTML="";
