@@ -48,7 +48,7 @@ footer a{color:var(--muted);margin:0 6px}
   <a href="contact.html">Contact</a>
 </nav>
 <h1>Happy New Year 2027 Wishes in Hindi, Gujarati and English</h1>
-<p class="intro">Naye saal par apne dost aur parivaar ko bhejne ke liye 20 wishes. Jo pasand aaye use copy kijiye ya seedha WhatsApp par bhej dijiye.</p>
+<p class="intro">Naye saal par apne dost aur parivaar ko bhejne ke liye 20 wishes. Jo pasand aaye use copy kijiye, WhatsApp par bhej dijiye ya Image banakar status par lagaiye.</p>
 <h2>Hindi (Hinglish) Wishes</h2>
 <div class="q"><p>Naya saal aapke ghar khushiyan aur aapke dil mein sukoon lekar aaye. Happy New Year 2027!</p><div class="acts"><button class="copy" data-t="Naya saal aapke ghar khushiyan aur aapke dil mein sukoon lekar aaye. Happy New Year 2027!">📋 Copy</button><a class="wa" href="https://wa.me/?text=Naya%20saal%20aapke%20ghar%20khushiyan%20aur%20aapke%20dil%20mein%20sukoon%20lekar%20aaye.%20Happy%20New%20Year%202027%21%0A%0Ahttps%3A//mavtarmeldi19.github.io/Quotes/new-year-wishes-2027.html" target="_blank" rel="noopener">WhatsApp</a></div></div>
 <div class="q"><p>Jo sapne 2026 mein adhoore rahe, wo 2027 mein poore hon. Nav Varsh ki shubhkamnayein!</p><div class="acts"><button class="copy" data-t="Jo sapne 2026 mein adhoore rahe, wo 2027 mein poore hon. Nav Varsh ki shubhkamnayein!">📋 Copy</button><a class="wa" href="https://wa.me/?text=Jo%20sapne%202026%20mein%20adhoore%20rahe%2C%20wo%202027%20mein%20poore%20hon.%20Nav%20Varsh%20ki%20shubhkamnayein%21%0A%0Ahttps%3A//mavtarmeldi19.github.io/Quotes/new-year-wishes-2027.html" target="_blank" rel="noopener">WhatsApp</a></div></div>
@@ -83,6 +83,31 @@ footer a{color:var(--muted);margin:0 6px}
 document.querySelectorAll(".copy").forEach(function(b){
   b.onclick=async function(){
     try{ await navigator.clipboard.writeText(b.dataset.t); var t=document.getElementById("toast"); t.textContent="Copy ho gaya ✅"; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},1500);}catch(e){}
+  };
+});
+document.querySelectorAll(".q").forEach(function(q){
+  var b=document.createElement("button");b.textContent="🖼️ Image";q.querySelector(".acts").appendChild(b);
+  b.onclick=async function(){
+    var text=q.querySelector("p").textContent;
+    var font="600 58px Poppins,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif";
+    try{await document.fonts.load(font,text);await document.fonts.load("700 96px Poppins")}catch(e){}
+    var c=document.createElement("canvas");c.width=c.height=1080;var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#312e81");g.addColorStop(.55,"#7e22ce");g.addColorStop(1,"#db2777");
+    x.fillStyle=g;x.fillRect(0,0,1080,1080);
+    for(var i=0;i<90;i++){x.fillStyle=["#fde68a","#fff","#f9a8d4","#a5f3fc"][i%4];x.globalAlpha=.55;x.beginPath();x.arc((i*397)%1080,(i*i*53+i*29)%1080,3+i%6,0,7);x.fill()}
+    x.globalAlpha=1;x.textAlign="center";x.textBaseline="middle";
+    x.fillStyle="#fde68a";x.font="700 84px Poppins,sans-serif";x.fillText("Happy New Year",540,170);x.font="700 130px Poppins,sans-serif";x.fillText("2027",540,300);
+    x.fillStyle="#fff";x.font=font;
+    var lines=[],line="";text.replace(/\s*(Happy New Year 2027!|Happy New Year!|Happy 2027!)/,"").split(" ").forEach(function(w){
+      var t=line?line+" "+w:w;if(x.measureText(t).width>900&&line){lines.push(line);line=w}else line=t});
+    lines.push(line);
+    lines.forEach(function(l,n){x.fillText(l,540,650+(n-(lines.length-1)/2)*92)});
+    x.font="600 38px Poppins,sans-serif";x.fillStyle="#fbcfe8";x.fillText("✨ Prerna",540,1000);
+    c.toBlob(function(blob){
+      var u=URL.createObjectURL(blob),box=q.querySelector(".pv");
+      if(!box){box=document.createElement("div");box.className="pv";q.appendChild(box)}
+      box.innerHTML='<img src="'+u+'" alt="New Year wish image" style="width:100%;border-radius:12px;margin-top:12px"><a class="cta" style="margin:8px 0 0" download="new-year-2027.png" href="'+u+'">⬇️ Download Image</a>';
+    },"image/png");
   };
 });
 </script>
