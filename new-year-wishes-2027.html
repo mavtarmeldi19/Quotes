@@ -29,7 +29,7 @@ h1{font-size:1.55rem;margin-bottom:10px;line-height:1.35}
 .q{background:var(--card);border:1px solid #ffffff1a;border-radius:16px;padding:16px 16px 12px;margin-bottom:12px}
 .q p{font-size:1rem;line-height:1.6}
 .q small{display:block;color:var(--muted);margin-top:6px}
-.acts{display:flex;gap:10px;margin-top:10px}
+.acts{flex-wrap:wrap;display:flex;gap:10px;margin-top:10px}
 .acts button,.acts a{font-family:inherit;font-size:.78rem;padding:6px 12px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff10;color:var(--text);cursor:pointer;text-decoration:none}
 .acts a.wa{background:#25D366;border-color:transparent;color:#fff}
 .cta{display:block;text-align:center;margin:26px 0 6px;padding:14px;border-radius:14px;background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff;text-decoration:none;font-weight:600}
@@ -87,28 +87,30 @@ document.querySelectorAll(".copy").forEach(function(b){
 });
 document.querySelectorAll(".q").forEach(function(q){
   var b=document.createElement("button");b.textContent="🖼️ Image";q.querySelector(".acts").appendChild(b);
-  b.onclick=async function(){
+  var pin=document.createElement("button");pin.textContent="📌 Pinterest";q.querySelector(".acts").appendChild(pin);
+  async function make(H){
     var text=q.querySelector("p").textContent;
     var font="600 58px Poppins,'Noto Sans Devanagari','Noto Sans Gujarati',sans-serif";
     try{await document.fonts.load(font,text);await document.fonts.load("700 96px Poppins")}catch(e){}
-    var c=document.createElement("canvas");c.width=c.height=1080;var x=c.getContext("2d");
-    var g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#312e81");g.addColorStop(.55,"#7e22ce");g.addColorStop(1,"#db2777");
-    x.fillStyle=g;x.fillRect(0,0,1080,1080);
-    for(var i=0;i<90;i++){x.fillStyle=["#fde68a","#fff","#f9a8d4","#a5f3fc"][i%4];x.globalAlpha=.55;x.beginPath();x.arc((i*397)%1080,(i*i*53+i*29)%1080,3+i%6,0,7);x.fill()}
+    var c=document.createElement("canvas");c.width=1080;c.height=H;var mid=(H-1080)/2;var x=c.getContext("2d");
+    var g=x.createLinearGradient(0,0,1080,H);g.addColorStop(0,"#312e81");g.addColorStop(.55,"#7e22ce");g.addColorStop(1,"#db2777");
+    x.fillStyle=g;x.fillRect(0,0,1080,H);
+    for(var i=0;i<90;i++){x.fillStyle=["#fde68a","#fff","#f9a8d4","#a5f3fc"][i%4];x.globalAlpha=.55;x.beginPath();x.arc((i*397)%1080,(i*i*53+i*29)%H,3+i%6,0,7);x.fill()}
     x.globalAlpha=1;x.textAlign="center";x.textBaseline="middle";
-    x.fillStyle="#fde68a";x.font="700 84px Poppins,sans-serif";x.fillText("Happy New Year",540,170);x.font="700 130px Poppins,sans-serif";x.fillText("2027",540,300);
+    x.fillStyle="#fde68a";x.font="700 84px Poppins,sans-serif";x.fillText("Happy New Year",540,170+mid*.5);x.font="700 130px Poppins,sans-serif";x.fillText("2027",540,300+mid*.5);
     x.fillStyle="#fff";x.font=font;
     var lines=[],line="";text.replace(/\s*(Happy New Year 2027!|Happy New Year!|Happy 2027!)/,"").split(" ").forEach(function(w){
       var t=line?line+" "+w:w;if(x.measureText(t).width>900&&line){lines.push(line);line=w}else line=t});
     lines.push(line);
-    lines.forEach(function(l,n){x.fillText(l,540,650+(n-(lines.length-1)/2)*92)});
-    x.font="600 38px Poppins,sans-serif";x.fillStyle="#fbcfe8";x.fillText("✨ Prerna",540,1000);
+    lines.forEach(function(l,n){x.fillText(l,540,650+mid+(n-(lines.length-1)/2)*92)});
+    x.font="600 38px Poppins,sans-serif";x.fillStyle="#fbcfe8";x.fillText("✨ Prerna",540,H-80);
     c.toBlob(function(blob){
       var u=URL.createObjectURL(blob),box=q.querySelector(".pv");
       if(!box){box=document.createElement("div");box.className="pv";q.appendChild(box)}
-      box.innerHTML='<img src="'+u+'" alt="New Year wish image" style="width:100%;border-radius:12px;margin-top:12px"><a class="cta" style="margin:8px 0 0" download="new-year-2027.png" href="'+u+'">⬇️ Download Image</a>';
+      box.innerHTML='<img src="'+u+'" alt="New Year wish image" style="width:100%;border-radius:12px;margin-top:12px"><a class="cta" style="margin:8px 0 0" download="new-year-2027'+(H>1080?"-pinterest":"")+'.png" href="'+u+'">⬇️ Download Image</a>';
     },"image/png");
-  };
+  }
+  b.onclick=function(){make(1080)};pin.onclick=function(){make(1620)};
 });
 </script>
 </body>
